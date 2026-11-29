@@ -1,0 +1,226 @@
+# ==============================================================
+#  NavidadPlugin - Configuración
+#  Los textos usan formato MiniMessage: <red>texto</red>, <gold>, <bold>, etc.
+#  Todo funciona con jugadores de Java y de Bedrock (Geyser/Floodgate).
+# ==============================================================
+
+# Zona horaria para calcular el día (calendario, regalo diario, cuenta regresiva)
+timezone: "America/Mexico_City"
+
+# Temporada navideña. Fuera de ella no se decora automáticamente ni cae nieve.
+season:
+  always: false        # true = siempre activa (útil para probar)
+  start: "12-01"       # MM-dd
+  end: "01-06"
+
+# Mundos donde se decora y nieva. Vacío = todos los mundos normales (Overworld).
+worlds: []
+
+# ---------------- Árboles ----------------
+trees:
+  auto-decorate-chunks: true   # decora los chunks existentes cuando se cargan (una sola vez por chunk)
+  auto-decorate-growth: true   # decora árboles nuevos cuando crecen de un sapling
+  only-natural-leaves: true    # no toca hojas puestas por jugadores (respeta tus construcciones)
+  scan-depth: 40               # cuántos bloques hacia abajo se revisa cada columna
+
+  leaves:
+    - SPRUCE_LEAVES
+    - OAK_LEAVES
+    - BIRCH_LEAVES
+    - DARK_OAK_LEAVES
+    - JUNGLE_LEAVES
+    - ACACIA_LEAVES
+    - CHERRY_LEAVES
+    - MANGROVE_LEAVES
+    - PALE_OAK_LEAVES
+
+  # Bolas de colores (reemplazan algunas hojas visibles)
+  ornaments:
+    - RED_WOOL
+    - YELLOW_WOOL
+    - BLUE_WOOL
+    - MAGENTA_WOOL
+    - ORANGE_WOOL
+    - WHITE_WOOL
+    - LIGHT_BLUE_WOOL
+  ornament-chance: 0.07
+
+  # Luces (brillan de noche)
+  lights:
+    - GLOWSTONE
+    - SHROOMLIGHT
+    - SEA_LANTERN
+  light-chance: 0.04
+
+  # Probabilidad de poner una capa de nieve sobre cada hoja superior
+  snow-chance: 0.35
+
+  # Estrella en la punta (solo troncos verticales de estos tipos)
+  star:
+    enabled: true
+    logs:
+      - SPRUCE_LOG
+    center: GOLD_BLOCK
+    arms: GLOWSTONE
+
+# ---------------- Regalos bajo los árboles ----------------
+# Cajas de shulker de colores con botín junto al tronco de los árboles con estrella.
+presents:
+  enabled: true
+  chance: 0.35
+  boxes:
+    - RED_SHULKER_BOX
+    - GREEN_SHULKER_BOX
+    - WHITE_SHULKER_BOX
+    - BLUE_SHULKER_BOX
+    - YELLOW_SHULKER_BOX
+  picks: 3
+  # Formato: MATERIAL:cantidad o MATERIAL:min-max o MATERIAL:min-max:Nombre con <color>
+  loot:
+    - "COOKIE:2-6:<gold>Galleta navideña"
+    - "SWEET_BERRIES:3-8"
+    - "PUMPKIN_PIE:1-3"
+    - "COCOA_BEANS:2-6"
+    - "SNOWBALL:4-12"
+    - "COAL:1-3:<dark_gray>Carbón (¡portaste mal!)"
+    - "EMERALD:1-2"
+    - "GOLD_NUGGET:3-8"
+    - "FIREWORK_ROCKET:2-6"
+
+# ---------------- Regalo diario: /navidad regalo ----------------
+daily-gift:
+  enabled: true
+  outside-season: false
+  picks: 3          # cuántos objetos distintos recibe
+  bonus-picks: 2    # extra en Nochebuena y Navidad (24 y 25 de diciembre)
+  items:
+    - "COOKIE:4-10:<gold>Galleta navideña"
+    - "CAKE:1:<red>Pastel de Navidad"
+    - "GOLDEN_APPLE:1-2"
+    - "COCOA_BEANS:3-6"
+    - "DIAMOND:1-2"
+    - "EMERALD:2-5"
+    - "FIREWORK_ROCKET:8-16"
+    - "COOKED_BEEF:8-16"
+    - "SNOWBALL:8-16"
+    - "SPRUCE_SAPLING:2-4"
+    - "PUMPKIN_PIE:3-6"
+    - "EXPERIENCE_BOTTLE:4-8"
+
+# ---------------- Calendario de adviento: /navidad calendario ----------------
+advent:
+  enabled: true
+  title: "<dark_red>Calendario de Adviento"
+  allow-late-claims: true   # permitir abrir días pasados que no abriste
+  test-day: 0               # para probar: pon un día (1-24) y se comporta como si fuera ese día
+  default:
+    picks: 2
+    items:
+      - "COOKIE:3-8:<gold>Galleta navideña"
+      - "EMERALD:1-3"
+      - "GOLD_INGOT:1-3"
+      - "COOKED_PORKCHOP:4-8"
+      - "FIREWORK_ROCKET:4-10"
+      - "EXPERIENCE_BOTTLE:3-6"
+      - "IRON_INGOT:3-6"
+      - "BREAD:4-8"
+  days:
+    "24":
+      picks: 0           # 0 = entrega TODOS los objetos de la lista
+      items:
+        - "DIAMOND:3-5"
+        - "GOLDEN_APPLE:2"
+        - "EMERALD:8-12"
+        - "CAKE:1:<red>Pastel de Nochebuena"
+        - "FIREWORK_ROCKET:16"
+    "25":
+      picks: 0
+      items:
+        - "NETHERITE_INGOT:1"
+        - "DIAMOND:5-8"
+        - "ENCHANTED_GOLDEN_APPLE:1"
+        - "FIREWORK_ROCKET:32"
+
+# ---------------- Gorro de Papá Noel ----------------
+hat:
+  give-on-join: false   # darlo automáticamente al entrar (si no tiene casco)
+
+# ---------------- Nieve ambiental (partículas) ----------------
+snow:
+  enabled: true
+  interval-ticks: 10
+  count: 30           # partículas por pulso (Java)
+  bedrock-count: 15   # partículas por pulso (Bedrock, para ir más ligero)
+  radius: 7
+
+# ---------------- Barra de cuenta regresiva ----------------
+bossbar:
+  enabled: true
+  text-countdown: "<red>Navidad en <white>{dias}</white> día(s) <green>|</green> <gold>¡Felices fiestas!"
+  text-christmas: "<red>¡Feliz Navidad! <green>🎄</green>"
+  text-newyear: "<gold>Año Nuevo en <white>{dias}</white> día(s)"
+  text-newyear-day: "<gold>¡Feliz Año Nuevo!"
+  text-festive: "<red>¡Felices fiestas!"
+
+# ---------------- Bienvenida ----------------
+welcome:
+  enabled: true
+  title: "<red>¡Felices Fiestas!"
+  subtitle: "<green>Usa <white>/navidad regalo</white> para tu sorpresa diaria"
+  fireworks-on-eve-and-day: true
+
+# ---------------- Música (villancicos con campanas) ----------------
+music:
+  quarter-ticks: 8      # duración de una negra (menor = más rápido)
+  pause-ticks: 100      # pausa entre repeticiones
+
+# ---------------- Rendimiento ----------------
+performance:
+  ms-per-tick: 4        # tiempo máximo por tick dedicado a decorar
+  chunks-per-tick: 2
+
+# ---------------- Comando /navidad decorar ----------------
+decorate:
+  default-radius: 30
+  max-radius: 100
+
+# ---------------- Mensajes ----------------
+messages:
+  prefix: "<dark_red>[<green>Navidad</green>]</dark_red> <gray>"
+  no-permission: "{prefix}<red>No tienes permiso para eso."
+  players-only: "{prefix}<red>Solo los jugadores pueden usar este comando."
+  invalid-number: "{prefix}<red>Número no válido."
+  season-off: "{prefix}<yellow>Todavía no es temporada navideña."
+  help:
+    - "<dark_red>=== <green>Navidad <dark_red>==="
+    - "<white>/navidad regalo <gray>- Tu regalo diario"
+    - "<white>/navidad calendario <gray>- Calendario de adviento"
+    - "<white>/navidad gorro <gray>- Gorro de Papá Noel"
+    - "<white>/navidad musica <gray>- Activa/desactiva villancicos"
+    - "<white>/navidad nieve <gray>- Activa/desactiva la nieve"
+    - "<white>/navidad cuenta <gray>- Días que faltan para Navidad"
+    - "<white>/navidad decorar [radio] <gray>- (admin) Decora árboles cercanos"
+    - "<white>/navidad quitar [radio|todo] <gray>- (admin) Quita decoraciones"
+    - "<white>/navidad recargar <gray>- (admin) Recarga la configuración"
+  decor-start: "{prefix}<green>Decorando árboles en un radio de <white>{radio}</white> bloques..."
+  decor-done: "{prefix}<green>¡Listo! <white>{bloques}</white> bloques, <white>{estrellas}</white> estrellas y <white>{regalos}</white> regalos."
+  restore-start: "{prefix}<yellow>Quitando decoraciones..."
+  restore-done: "{prefix}<green>Se restauraron <white>{bloques}</white> bloques."
+  daily-already: "{prefix}<yellow>Ya recogiste tu regalo de hoy. ¡Vuelve mañana!"
+  daily-got: "{prefix}<green>¡Feliz Navidad! <gold>Recibiste tu regalo del día."
+  hat-given: "{prefix}<green>¡Ho, ho, ho! Aquí tienes tu gorro."
+  music-on: "{prefix}<green>Villancicos activados."
+  music-off: "{prefix}<yellow>Villancicos desactivados."
+  snow-on: "{prefix}<green>Nieve activada."
+  snow-off: "{prefix}<yellow>Nieve desactivada."
+  countdown: "{prefix}<red>Faltan <white>{dias}</white> día(s) para Navidad."
+  countdown-today: "{prefix}<green>¡Hoy es Navidad! ¡Felicidades!"
+  advent-closed: "{prefix}<yellow>El calendario de adviento se abre el 1 de diciembre."
+  advent-locked: "{prefix}<red>El día <white>{dia}</white> todavía no se puede abrir."
+  advent-missed: "{prefix}<red>El día <white>{dia}</white> ya pasó y no se puede abrir."
+  advent-already: "{prefix}<yellow>Ya abriste el día <white>{dia}</white>."
+  advent-claimed: "{prefix}<green>¡Abriste el día <white>{dia}</white> del calendario!"
+  reloaded: "{prefix}<green>Configuración recargada."
+  welcome-chat:
+    - "{prefix}<green>¡Bienvenido! Es temporada navideña."
+    - "{prefix}<white>/navidad regalo</white> <gray>y</gray> <white>/navidad calendario</white>"
